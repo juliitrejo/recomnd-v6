@@ -773,7 +773,7 @@ export default function App() {
                     >
                       {isSearchingApi && (
                         <div style={{ padding: '0.55rem 0.8rem', fontSize: '0.78rem', opacity: 0.75 }}>
-                          Buscando en la API...
+                          Buscando coincidencias...
                         </div>
                       )}
                       {!isSearchingApi &&
@@ -814,7 +814,7 @@ export default function App() {
                       color: '#261C38',
                     }}
                   >
-                    API: {selectedMedia.title}
+                    ✓ {selectedMedia.title}
                     {selectedMedia.year ? ` (${selectedMedia.year})` : ''}
                     {selectedMedia.genre ? ` · ${selectedMedia.genre}` : ''}
                   </div>
