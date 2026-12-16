@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: light dark;
-  --bg-main: #f5faf6;
+  --bg-main: #F7F2EA;
   --bg-card: #FFFFFF;
   --text-plum: #261C38;
   --text-muted: #6E657E;
@@ -109,6 +109,132 @@ textarea::placeholder {
   color: #7F1D1D !important;
 }
 
+/* ====== GRILLA DE TARJETAS (2 COLUMNAS EN DESKTOP) ====== */
+.recs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+/* ====== PANTALLA DE BIENVENIDA ====== */
+.intro-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.intro-mood-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.intro-mood-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(38, 28, 56, 0.14) !important;
+  filter: brightness(0.98);
+}
+
+/* ====== PESTAÑAS (PENDIENTES / VISTAS / TODAS) ====== */
+.tabs-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 2rem;
+  background-color: #EFE9E0;
+  border: 1px solid #E5DFD9;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: #574B6B;
+  padding: 0.45rem 0.9rem;
+  border-radius: 2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.tab-btn:hover {
+  color: #261C38;
+}
+
+.tab-btn-active {
+  background-color: #FFFFFF;
+  color: #261C38;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(38, 28, 56, 0.08);
+}
+
+.tab-count-badge {
+  background-color: rgba(38, 28, 56, 0.08);
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+}
+
+.tab-btn-active .tab-count-badge {
+  background-color: #EAE4F8;
+  color: #3B2D5E;
+}
+
+/* ====== MODAL DEL FORMULARIO ====== */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20, 15, 29, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+  animation: modalFadeIn 0.18s ease;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 1.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid #EBE5DF;
+  box-shadow: 0 24px 60px -12px rgba(20, 15, 29, 0.35);
+  animation: modalPopIn 0.2s ease;
+}
+
 .mood-bar-scroll::-webkit-scrollbar {
   height: 4px;
 }
@@ -117,13 +243,10 @@ textarea::placeholder {
   border-radius: 4px;
 }
 
-.recs-list-scroll::-webkit-scrollbar {
+.modal-card::-webkit-scrollbar {
   width: 6px;
 }
-.recs-list-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.recs-list-scroll::-webkit-scrollbar-thumb {
+.modal-card::-webkit-scrollbar-thumb {
   background: #DFD7EE;
   border-radius: 999px;
 }
@@ -201,6 +324,34 @@ textarea::placeholder {
   border-color: #463563 !important;
 }
 
+.dark-theme .tabs-container {
+  background-color: #1B1427;
+  border-color: #322647;
+}
+
+.dark-theme .tab-btn {
+  color: #B8AEC9;
+}
+
+.dark-theme .tab-btn:hover {
+  color: #F4EFFA;
+}
+
+.dark-theme .tab-btn-active {
+  background-color: #2D2142;
+  color: #F4EFFA;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.dark-theme .tab-count-badge {
+  background-color: rgba(244, 239, 250, 0.1);
+}
+
+.dark-theme .tab-btn-active .tab-count-badge {
+  background-color: #463563;
+  color: #E9D5FF;
+}
+
 .dark-theme .btn-plum-primary {
   background-color: #C4B5FD !important;
   color: #181124 !important;
@@ -222,15 +373,12 @@ textarea::placeholder {
 }
 
 .dark-theme .mood-bar-scroll::-webkit-scrollbar-thumb,
-.dark-theme .recs-list-scroll::-webkit-scrollbar-thumb {
+.dark-theme .modal-card::-webkit-scrollbar-thumb {
   background: #3B2D54;
 }
 
 @media (max-width: 840px) {
-  .recomnd-layout-grid {
-    grid-template-columns: 1fr !important;
-  }
-  .sticky-sidebar-form {
-    position: static !important;
+  .recs-grid {
+    grid-template-columns: 1fr;
   }
 }
