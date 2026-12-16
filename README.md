@@ -8,7 +8,7 @@ Aplicación web interactiva desarrollada en **React + Vite (JavaScript)**, conec
 
 **Recomnd** nació como el Trabajo Práctico II de **Belén Bourg** y **Julieta Trejo** para la materia *Desarrollo Frontend II* (docente: Joaquín Cerviño). La idea surgió a partir de una necesidad cotidiana y real: cuando amigos, familiares, compañeros de cursada o redes sociales nos recomiendan una película, una serie o un libro, muchas veces olvidamos a los pocos días el título o quién nos lo sugirió.
 
-A lo largo de **seis versiones iterativas** (desde un primer MVP funcional en *v1.0*, pasando por la consolidación de su identidad editorial y modo oscuro en *v5.0*, hasta la versión final *v7.0* con pantalla de bienvenida, pestañas de estado, formulario modal, autenticación anónima e integración con APIs externas), construimos una bitácora cultural dinámica, ágil y *serverless* con identidad visual propia, pensada tanto para computadora como para dispositivos móviles.
+A lo largo de **seis versiones iterativas** (desde un primer MVP funcional en *v1.0*, pasando por la consolidación de su identidad editorial y modo oscuro en *v5.0*, hasta la versión final *v6.0* con pantalla de bienvenida, pestañas de estado, formulario modal, autenticación anónima e integración con APIs externas), construimos una bitácora cultural dinámica, ágil y *serverless* con identidad visual propia, pensada tanto para computadora como para dispositivos móviles.
 
 ### Qué hace la aplicación
 
